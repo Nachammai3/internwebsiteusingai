@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corner Stone Engineering Solutions | Internships, Courses & ₹1 Audit</title>
+  <meta name="description" content="Practical internships, engineering courses and a ₹1 skill audit session with Corner Stone Engineering Solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #101820;
+      --bg-dark-2: #141c24;
+      --surface-dark: #17232f;
+      --border-dark: #29313a;
+      --accent: #18c8e8;
+      --blue: #0059c7;
+      --blue-bright: #287bff;
+      --bg-light: #f5f7fa;
+      --bg-light-2: #edf0f5;
+      --border-light: #dbe3ef;
+      --text-dark: #101820;
+      --text-body: #3f4851;
+      --text-muted: #aab6c3;
+      --chip-bg: #edf0ff;
+      --chip-text: #002d6d;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg-dark);
+      color: #fff;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Manrope', 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 16px 24px; border-radius: var(--radius-sm);
+      font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.2px;
+      transition: background .2s, transform .2s, border-color .2s;
+      cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #0a6ee0; }
+    .btn-secondary { background: rgba(23, 35, 47, .8); border-color: #3f4851; color: #fff; }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-ghost-blue { background: transparent; color: var(--blue); padding: 4px 0; }
+    .btn-full { width: 100%; }
+    .btn .material-symbols-outlined { font-size: 16px; }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px;
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+
+    /* ---------- Navigation ---------- */
+    header.site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(16, 24, 32, .95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(41, 49, 58, .4);
+    }
+    .nav-inner { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: var(--surface-dark); border: 1px solid rgba(40, 123, 255, .5);
+      display: flex; align-items: center; justify-content: center; color: var(--blue-bright);
+    }
+    .brand-text strong { display: block; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -.2px; }
+    .brand-text span { display: block; font-size: 12px; letter-spacing: .8px; color: var(--text-muted); font-weight: 600; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      font-weight: 600; font-size: 13px; letter-spacing: .4px; color: var(--text-muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-cta { padding: 8px 24px; font-size: 15px; }
+    .menu-toggle {
+      display: none; background: none; border: none; color: #fff; cursor: pointer;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 1024px; display: flex; align-items: center;
+      background:
+        radial-gradient(ellipse at 80% 40%, rgba(24, 200, 232, .10), transparent 55%),
+        linear-gradient(120deg, #0d141b 0%, #151f2a 60%, #0f1820 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(24, 200, 232, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 200, 232, .05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to right, #000 20%, transparent 80%);
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--bg-dark) 15%, rgba(16, 24, 32, .9) 50%, rgba(16, 24, 32, .4) 100%),
+                  linear-gradient(to top, var(--bg-dark) 0%, rgba(16, 24, 32, .6) 50%, transparent 100%);
+    }
+    .hero-content { position: relative; padding: 96px 24px; max-width: 1280px; margin: 0 auto; width: 100%; }
+    .hero-inner { max-width: 672px; display: flex; flex-direction: column; gap: 24px; }
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; }
+    .eyebrow-row .rule { width: 32px; height: 1px; background: var(--accent); }
+    .eyebrow-row .eyebrow { color: var(--accent); }
+    .hero h1 { font-weight: 800; font-size: 56px; line-height: 64px; letter-spacing: -1.2px; }
+    .hero h1 .accent { color: var(--accent); display: block; }
+    .hero p.lead { font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 738px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+    .trust-row {
+      display: flex; flex-wrap: wrap; gap: 8px 32px; padding-top: 25px;
+      border-top: 1px solid rgba(41, 49, 58, .6);
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; letter-spacing: .4px; }
+    .trust-item .material-symbols-outlined { color: var(--accent); font-size: 16px; }
+
+    /* ---------- Light section shared ---------- */
+    section { position: relative; }
+    .section-light { background: var(--bg-light); color: var(--text-dark); padding: 96px 0; }
+    .section-light-2 { background: var(--bg-light-2); color: var(--text-dark); padding: 97px 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+    .section-dark { background: var(--bg-dark); color: #fff; padding: 96px 0; }
+    .section-dark-cta { background: var(--bg-dark); color: #fff; padding: 96px 0; position: relative; overflow: hidden; }
+
+    .h2 { font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -.8px; }
+    .lead-body { font-size: 18px; line-height: 28px; color: var(--text-body); }
+    .body-16 { font-size: 16px; line-height: 24px; color: var(--text-body); }
+    .body-14 { font-size: 14px; line-height: 20px; color: var(--text-body); }
+    .section-head { display: flex; flex-direction: column; gap: 8px; max-width: 768px; }
+    .section-head.center { align-items: center; text-align: center; margin: 0 auto; }
+
+    /* ---------- About ---------- */
+    .split-intro {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center;
+    }
+    .split-intro .text-col { grid-column: span 6; display: flex; flex-direction: column; gap: 16px; }
+    .split-intro .media-col { grid-column: 7 / span 6; }
+    .split-intro h2 { font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -.8px; color: var(--text-dark); }
+    .split-intro p { font-size: 16px; line-height: 24px; color: var(--text-body); }
+    .ph-media {
+      aspect-ratio: 4 / 3; border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, #1b2a38 0%, #0f1820 100%);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .ph-media::after {
+      content: "Add photo"; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; color: var(--accent);
+      font-weight: 600; opacity: .6;
+    }
+    .ph-media.dark-border { border-color: var(--border-dark); }
+    .steps { margin-top: 48px; display: flex; flex-direction: column; gap: 24px; }
+    .step-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .step-card {
+      background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      padding: 25px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+    .step-top { display: flex; align-items: center; justify-content: space-between; }
+    .step-top .label { color: var(--blue); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+    .step-top .material-symbols-outlined { color: var(--blue); font-size: 20px; }
+    .step-card h3 { font-weight: 700; font-size: 20px; line-height: 28px; letter-spacing: -.1px; color: var(--text-dark); }
+    .step-card p { font-size: 14px; line-height: 20px; color: var(--text-body); }
+    .journey-note {
+      background: var(--bg-light-2); border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      padding: 17px 25px; display: flex; align-items: center; gap: 16px;
+      color: var(--text-dark); font-size: 16px; line-height: 24px;
+    }
+    .journey-note .material-symbols-outlined { color: var(--blue); }
+
+    /* ---------- Internship application ---------- */
+    .apply-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: start;
+    }
+    .apply-left { grid-column: span 5; display: flex; flex-direction: column; gap: 24px; }
+    .apply-left .text-block { display: flex; flex-direction: column; gap: 8px; }
+    .apply-left h2 { font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -.8px; color: var(--text-dark); }
+    .apply-left p { font-size: 16px; line-height: 24px; color: var(--text-body); }
+    .apply-left p.strong { color: var(--text-dark); }
+    .apply-card {
+      grid-column: 6 / span 7; background: #fff; border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); padding: 33px; color: var(--text-dark);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+    }
+    .apply-card header { border-bottom: 1px solid var(--border-light); padding-bottom: 17px; margin-bottom: 16px; }
+    .apply-card h3 { font-weight: 700; font-size: 22px; line-height: 30px; letter-spacing: -.2px; }
+    .apply-card header p { font-size: 14px; line-height: 20px; color: var(--text-body); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-weight: 600; font-size: 13px; letter-spacing: .4px; color: var(--text-dark); }
+    .field label .req { color: #c62828; }
+    .field input {
+      width: 100%; background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      padding: 11px 17px; font: 400 16px 'Inter', sans-serif; color: var(--text-dark); outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input::placeholder { color: #707882; }
+    .field input:focus { border-color: var(--blue-bright); box-shadow: 0 0 0 3px rgba(40,123,255,.18); }
+    .field input.invalid { border-color: #c62828; }
+    .field textarea {
+      width: 100%; background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      padding: 11px 17px; font: 400 16px 'Inter', sans-serif; color: var(--text-dark); outline: none;
+      resize: vertical; min-height: 96px; transition: border-color .2s, box-shadow .2s;
+    }
+    .field textarea::placeholder { color: #707882; }
+    .field textarea:focus { border-color: var(--blue-bright); box-shadow: 0 0 0 3px rgba(40,123,255,.18); }
+    .field .optional { font-weight: 400; color: #707882; letter-spacing: 0; }
+    .field .error-msg { font-size: 12px; color: #c62828; min-height: 0; display: none; }
+    .field.has-error .error-msg { display: block; }
+    .submit-block { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 4px; }
+    .form-status {
+      font-size: 14px; text-align: center; border-radius: var(--radius-sm); padding: 0; display: none;
+    }
+    .form-status.show { display: block; padding: 10px 12px; }
+    .form-status.success { background: #e8f7ee; color: #125c2f; border: 1px solid #b7e4c7; }
+    .form-status.error { background: #fdecec; color: #9b1c1c; border: 1px solid #f5c2c2; }
+    .form-note { text-align: center; font-size: 14px; color: var(--text-body); }
+    .btn[disabled] { opacity: .7; cursor: not-allowed; transform: none; }
+
+    /* ---------- ₹1 Audit ---------- */
+    .audit-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin: 0 auto; max-width: 768px; }
+    .audit-head .eyebrow { color: var(--accent); }
+    .audit-head h2 { font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -.8px; }
+    .audit-head h2 span { color: var(--accent); }
+    .audit-head p { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+    .audit-grid {
+      margin-top: 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start;
+    }
+    .audit-features { grid-column: span 7; display: flex; flex-direction: column; gap: 16px; }
+    .audit-features h3 { font-weight: 700; font-size: 20px; line-height: 28px; letter-spacing: -.1px; }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .feature-card {
+      background: var(--surface-dark); border: 1px solid var(--border-dark); border-radius: var(--radius-md);
+      padding: 25px; display: flex; flex-direction: column; gap: 8px; min-height: 128px;
+    }
+    .feature-card .material-symbols-outlined { color: var(--accent); font-size: 22px; }
+    .feature-card p { font-size: 16px; line-height: 24px; color: #fff; }
+    .audit-card {
+      grid-column: 8 / span 5; background: var(--surface-dark); border: 2px solid var(--blue-bright);
+      border-radius: var(--radius-lg); padding: 34px; display: flex; flex-direction: column; gap: 31px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1);
+    }
+    .audit-card .eyebrow { color: var(--accent); }
+    .price-row { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
+    .price { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 56px; line-height: 64px; letter-spacing: -1.2px; }
+    .price-note { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+    .audit-cta { border-top: 1px solid var(--border-dark); padding-top: 17px; display: flex; flex-direction: column; gap: 16px; }
+    .audit-cta .fineprint { text-align: center; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+
+    /* ---------- Courses ---------- */
+    .courses-head { display: flex; flex-direction: column; gap: 8px; max-width: 768px; }
+    .courses-head .eyebrow { color: var(--blue); }
+    .courses-head h2 { font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -.8px; color: var(--text-dark); }
+    .courses-head p { font-size: 18px; line-height: 28px; color: var(--text-body); }
+    .course-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .course-card {
+      background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .course-media { aspect-ratio: 16 / 9; background: var(--surface-dark); position: relative; }
+    .course-media::after {
+      content: "Add image"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: var(--accent); opacity: .5; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; font-weight: 600;
+    }
+    .course-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .course-body .eyebrow { color: var(--blue); font-size: 12px; letter-spacing: .8px; }
+    .course-body h3 { font-weight: 700; font-size: 20px; line-height: 28px; letter-spacing: -.1px; color: var(--text-dark); }
+    .course-body p { font-size: 14px; line-height: 20px; color: var(--text-body); }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
+    .chip {
+      background: var(--chip-bg); color: var(--chip-text); font-weight: 600; font-size: 12px;
+      letter-spacing: .8px; padding: 4px 8px; border-radius: 4px; line-height: 16px;
+    }
+    .course-footer { border-top: 1px solid var(--border-light); padding: 17px 24px 24px; }
+    .course-footer .btn-ghost-blue { font-size: 15px; font-family: 'Manrope', sans-serif; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+    .courses-cta { display: flex; justify-content: center; padding-top: 8px; margin-top: 48px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-wrap { max-width: 896px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 32px; }
+    .faq-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    .faq-head .eyebrow { color: var(--blue); }
+    .faq-head h2 { font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -.8px; color: var(--text-dark); }
+    .faq-head p { font-size: 16px; line-height: 24px; color: var(--text-body); }
+    .accordion { display: flex; flex-direction: column; gap: 8px; }
+    .faq-item {
+      background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      padding: 25px; transition: border-color .2s;
+    }
+    .faq-item.open { border-color: var(--blue-bright); }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text-dark);
+    }
+    .faq-q .material-symbols-outlined { color: var(--blue); transition: transform .25s; font-size: 24px; }
+    .faq-item.open .faq-q .material-symbols-outlined { transform: rotate(180deg); }
+    .faq-a { display: none; padding-top: 17px; margin-top: 16px; border-top: 1px solid var(--border-light); font-size: 16px; line-height: 24px; color: var(--text-body); }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ---------- Final CTA ---------- */
+    .final-cta { min-height: 478px; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; }
+    .final-cta::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, #0c1319 0%, #15222e 60%, #101820 100%);
+    }
+    .final-cta::after { content: ""; position: absolute; inset: 0; background: rgba(16, 24, 32, .75); }
+    .final-inner { position: relative; z-index: 1; max-width: 896px; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .final-inner h2 { font-weight: 700; font-size: 40px; line-height: 48px; letter-spacing: -.8px; }
+    .final-inner p { font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 738px; }
+    .final-ctas { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding-top: 4px; }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--bg-dark-2); border-top: 1px solid var(--border-dark); }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px;
+      padding: 48px 0 33px; border-bottom: 1px solid var(--border-dark);
+    }
+    .f-brand { grid-column: span 4; display: flex; flex-direction: column; gap: 16px; }
+    .f-brand .brand-line { display: flex; align-items: center; gap: 8px; }
+    .f-brand .brand-logo { width: 32px; height: 32px; border-radius: 8px; }
+    .f-brand .brand-logo .material-symbols-outlined { font-size: 16px; }
+    .f-brand .brand-line strong { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -.4px; }
+    .f-brand .tagline { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .4px; line-height: 18px; }
+    .f-brand p { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+    .f-col { display: flex; flex-direction: column; gap: 8px; }
+    .f-col.quick { grid-column: 5 / span 2; }
+    .f-col.areas { grid-column: 7 / span 3; }
+    .f-col.contact { grid-column: 10 / span 3; }
+    .f-col h4 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #fff; }
+    .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .f-col li a, .f-col li span { font-size: 14px; line-height: 20px; color: var(--text-muted); padding: 2.5px 0 1.5px; display: inline-block; transition: color .2s; }
+    .f-col li a:hover { color: var(--accent); }
+    .f-col .contact-item { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--text-muted); }
+    .f-col .contact-item .material-symbols-outlined { font-size: 16px; color: var(--accent); }
+    .socials { display: flex; gap: 16px; padding-top: 8px; }
+    .socials a { font-weight: 600; font-size: 12px; letter-spacing: .8px; color: var(--text-muted); }
+    .socials a:hover { color: var(--accent); }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 24px 0 28px; }
+    .footer-bottom span { font-size: 14px; color: var(--text-muted); }
+    .footer-bottom .motto { color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: .8px; }
+
+    /* ---------- Floating buttons ---------- */
+    .floating {
+      position: fixed; right: 24px; bottom: 24px; z-index: 90;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    }
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px 0 14px;
+      border-radius: 999px; background: #25d366; color: #fff; font-weight: 600; font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.35); transition: transform .2s;
+    }
+    .wa-btn:hover { transform: translateY(-2px); }
+    .wa-btn .material-symbols-outlined { font-size: 20px; }
+    .to-top {
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-dark);
+      background: var(--surface-dark); color: var(--accent); cursor: pointer;
+      display: none; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.35);
+    }
+    .to-top.show { display: inline-flex; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 12px; }
+      .hero h1 { font-size: 48px; line-height: 56px; }
+      .step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+        position: absolute; top: 80px; left: 0; right: 0; padding: 20px 24px;
+        background: var(--bg-dark); border-bottom: 1px solid var(--border-dark);
+      }
+      .hero { min-height: auto; }
+      .hero-content { padding: 72px 24px; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+      .split-intro .text-col, .split-intro .media-col { grid-column: 1 / -1; }
+      .apply-left, .apply-card, .audit-features, .audit-card, .f-brand { grid-column: 1 / -1; }
+      .audit-card { grid-column: 1 / -1; }
+      .f-col.quick, .f-col.areas, .f-col.contact { grid-column: span 4; }
+      .f-brand { grid-column: 1 / -1; }
+      .h2, .split-intro h2, .apply-left h2, .courses-head h2, .faq-head h2, .audit-head h2, .final-inner h2 {
+        font-size: 32px; line-height: 40px;
+      }
+      .course-grid { grid-template-columns: 1fr; }
+      .section-light, .section-dark, .section-dark-cta { padding: 72px 0; }
+      .section-light-2 { padding: 72px 0; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .hero h1 { font-size: 34px; line-height: 42px; letter-spacing: -.8px; }
+      .hero p.lead { font-size: 16px; line-height: 24px; }
+      .step-grid, .feature-grid, .form-grid { grid-template-columns: 1fr; }
+      .apply-card { padding: 24px; }
+      .audit-card { padding: 24px; }
+      .price { font-size: 44px; line-height: 52px; }
+      .h2, .split-intro h2, .apply-left h2, .courses-head h2, .faq-head h2, .audit-head h2, .final-inner h2 {
+        font-size: 28px; line-height: 36px;
+      }
+      .btn { width: 100%; }
+      .hero-ctas .btn, .final-ctas .btn { width: 100%; }
+      .f-col.quick, .f-col.areas, .f-col.contact { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+      .floating { right: 16px; bottom: 16px; }
+      .wa-btn span.label { display: none; }
+      .wa-btn { padding: 0; width: 48px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== STICKY NAVIGATION ===================== -->
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Corner Stone Engineering Solutions home">
+        <span class="brand-logo"><span class="material-symbols-outlined">deployed_code</span></span>
+        <span class="brand-text">
+          <strong>Corner Stone</strong>
+          <span>Engineering Solutions</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#top" class="active">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#internship">Internships</a>
+        <a href="#courses">Courses</a>
+        <a href="#audit">₹1 Audit</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <a href="#internship" class="btn btn-primary nav-cta">Apply Now</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-inner">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">LEARN. BUILD. GROW.</span>
+          </div>
+          <h1 id="hero-title">
+            From Zero to Skilled.
+            <span class="accent">Your Career Starts Here.</span>
+          </h1>
+          <p class="lead">
+            Don't let your college years be just about textbooks and exams. Discover your potential, learn industry-relevant skills, and turn your knowledge into real-world projects with Corner Stone Engineering Solutions. Whether you're a beginner or someone looking to sharpen your skills, we'll help you learn, implement, and build with confidence.
+          </p>
+          <div class="hero-ctas">
+            <a href="#internship" class="btn btn-primary">
+              Explore Internships
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            <a href="#courses" class="btn btn-secondary">Discover Our Courses</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><span class="material-symbols-outlined">science</span>Practical Learning</div>
+            <div class="trust-item"><span class="material-symbols-outlined">engineering</span>Industry-Focused Training</div>
+            <div class="trust-item"><span class="material-symbols-outlined">hub</span>Hands-on Projects</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT US ===================== -->
+    <section class="section-light" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="split-intro">
+          <div class="text-col">
+            <span class="eyebrow" style="color:#0059c7">GET TO KNOW US</span>
+            <h2 id="about-title">We Don't Just Teach Skills. We Help You Put Them Into Action.</h2>
+            <p>At Corner Stone Engineering Solutions, we believe every student deserves the opportunity to explore, experiment, and experience learning beyond the classroom.</p>
+            <p>We understand the gap between academic knowledge and industry expectations. That's why we focus on practical training, guided implementation, and project-based learning. Our goal is to help students move beyond theoretical knowledge and become confident individuals who can turn ideas into real solutions.</p>
+          </div>
+          <div class="media-col">
+            <div class="ph-media" role="img" aria-label="Engineering students collaborating around electronics, oscilloscopes, and robotics prototypes in a modern lab"></div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step-grid">
+            <article class="step-card">
+              <div class="step-top"><span class="label">01 – LEARN</span><span class="material-symbols-outlined">menu_book</span></div>
+              <h3>Build the Fundamentals.</h3>
+              <p>Develop a strong foundation with structured training and easy-to-understand concepts.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-top"><span class="label">02 – IMPLEMENT</span><span class="material-symbols-outlined">build</span></div>
+              <h3>Put Knowledge Into Action.</h3>
+              <p>Apply what you learn through practical exercises and guided activities.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-top"><span class="label">03 – BUILD</span><span class="material-symbols-outlined">developer_board</span></div>
+              <h3>Create Real Projects.</h3>
+              <p>Turn your ideas into working projects and gain experience that adds value to your portfolio.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-top"><span class="label">04 – GROW</span><span class="material-symbols-outlined">trending_up</span></div>
+              <h3>Develop Your Confidence.</h3>
+              <p>Improve your technical abilities, problem-solving skills, and confidence.</p>
+            </article>
+          </div>
+          <div class="journey-note">
+            <span class="material-symbols-outlined">verified</span>
+            <span>Your journey doesn't end with a certificate. It begins with the skills, experience, and confidence you gain along the way.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERNSHIP APPLICATION ===================== -->
+    <section class="section-light-2" id="internship" aria-labelledby="internship-title">
+      <div class="container">
+        <div class="apply-grid">
+          <div class="apply-left">
+            <div class="text-block">
+              <span class="eyebrow" style="color:#0059c7">TAKE YOUR FIRST STEP</span>
+              <h2 id="internship-title">Your Dream Career Needs a Starting Point. Let This Be It.</h2>
+            </div>
+            <p>Looking for more than just an internship certificate? Get an opportunity to explore your interests, develop practical skills, work on projects, and understand how your classroom knowledge applies in the real world.</p>
+            <p class="strong">You don't need to know everything before you start. You just need the willingness to learn.</p>
+            <div class="ph-media" role="img" aria-label="Engineering students collaborating on a microcontroller and hardware prototype"></div>
+          </div>
+
+          <div class="apply-card">
+            <header>
+              <h3>Internship Application</h3>
+              <p>Complete the details below to apply for upcoming practical internship cohorts.</p>
+            </header>
+
+            <div id="applyForm" class="apply-form">
+              <div class="form-grid">
+                <div class="field" id="field-name">
+                  <label for="name">Full Name <span class="req">*</span></label>
+                  <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required />
+                  <span class="error-msg">Please enter your full name.</span>
+                </div>
+
+                <div class="field" id="field-email">
+                  <label for="email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="student@college.edu" autocomplete="email" required />
+                  <span class="error-msg">Please enter a valid email address.</span>
+                </div>
+
+                <div class="field full" id="field-phone">
+                  <label for="phone">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="10" required />
+                  <span class="error-msg">Please enter a valid 10-digit mobile number.</span>
+                </div>
+
+                <div class="field full" id="field-domain">
+                  <label for="domain">Domain Name <span class="optional">(optional)</span></label>
+                  <input type="text" id="domain" name="domain" placeholder="e.g. yourdomain.com" autocomplete="url" maxlength="120" />
+                </div>
+
+                <div class="field full" id="field-projects">
+                  <label for="projects">Projects You Have Built <span class="optional">(optional)</span></label>
+                  <textarea id="projects" name="projects" rows="4" maxlength="1000" placeholder="List your projects, e.g. Arduino line-following robot, ESP32 weather station..."></textarea>
+                </div>
+
+                <div class="submit-block">
+                  <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                  <button type="button" class="btn btn-primary btn-full" id="submitBtn">
+                    Apply for an Internship
+                    <span class="material-symbols-outlined">send</span>
+                  </button>
+                  <p class="form-note">Your journey from student to skilled professional starts with one application.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ₹1 AUDIT SESSION ===================== -->
+    <section class="section-dark" id="audit" aria-labelledby="audit-title">
+      <div class="container">
+        <div class="audit-head">
+          <span class="eyebrow">DISCOVER YOUR POTENTIAL</span>
+          <h2 id="audit-title">One Small Step. A Clearer Direction. <span>All for Just ₹1!</span></h2>
+          <p>Not sure which skills to develop? Wondering where you stand or what you should learn next? Start with our ₹1 Audit Session! Get an opportunity to understand your current skill level, recognise your learning gaps, and explore the right direction for your professional growth.</p>
+        </div>
+
+        <div class="audit-grid">
+          <div class="audit-features">
+            <h3>What You Can Expect</h3>
+            <div class="feature-grid">
+              <div class="feature-card">
+                <span class="material-symbols-outlined">analytics</span>
+                <p>Understand your current knowledge and skill level.</p>
+              </div>
+              <div class="feature-card">
+                <span class="material-symbols-outlined">troubleshoot</span>
+                <p>Identify areas where you can improve.</p>
+              </div>
+              <div class="feature-card">
+                <span class="material-symbols-outlined">explore</span>
+                <p>Discover learning opportunities suited to your interests.</p>
+              </div>
+              <div class="feature-card">
+                <span class="material-symbols-outlined">signpost</span>
+                <p>Get guidance on taking your next step.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="audit-card">
+            <div>
+              <span class="eyebrow">INTRODUCTORY SKILL AUDIT</span>
+              <div class="price-row">
+                <span class="price">₹1</span>
+                <span class="price-note">Only for the introductory Audit Session.</span>
+              </div>
+            </div>
+            <div class="audit-cta">
+              <!-- Payment link: Cashfree -->
+              <a href="https://payments.cashfree.com/forms/getaudit" class="btn btn-primary btn-full" target="_blank" rel="noopener">
+                Book Your ₹1 Audit Session
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </a>
+              <p class="fineprint">You don't have to figure out your entire career today. Just take the first step.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COURSES ===================== -->
+    <section class="section-light" id="courses" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="courses-head">
+          <span class="eyebrow">EXPLORE. LEARN. MASTER.</span>
+          <h2 id="courses-title">Skills That Take You Beyond the Classroom.</h2>
+          <p>The right skills can open doors to opportunities you never imagined. Explore our learning programmes, strengthen your technical foundation, and gain the practical knowledge needed to bring your ideas to life.</p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-media" role="img" aria-label="Industrial PLC control panel and factory automation wiring"></div>
+            <div class="course-body">
+              <span class="eyebrow">COURSE 01 – INDUSTRIAL AUTOMATION</span>
+              <h3>Learn to Automate. Build the Future.</h3>
+              <p>Explore industrial automation, control systems, PLC concepts, and modern industrial technologies. Understand how automated systems operate in real-world industries.</p>
+              <div class="chips">
+                <span class="chip">PLC</span><span class="chip">Automation</span><span class="chip">Control Systems</span>
+              </div>
+            </div>
+            <div class="course-footer"><a href="#audit" class="btn-ghost-blue">Explore Course <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a></div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-media" role="img" aria-label="Articulated robotic manipulator arm in an engineering laboratory"></div>
+            <div class="course-body">
+              <span class="eyebrow">COURSE 02 – ROBOTICS &amp; ENGINEERING</span>
+              <h3>Turn Your Ideas Into Intelligent Machines.</h3>
+              <p>Discover robotics concepts, engineering applications, and practical problem-solving. Learn how technology and engineering come together to create innovative solutions.</p>
+              <div class="chips">
+                <span class="chip">Robotics</span><span class="chip">Mechanical Systems</span><span class="chip">Engineering</span>
+              </div>
+            </div>
+            <div class="course-footer"><a href="#audit" class="btn-ghost-blue">Explore Course <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a></div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-media" role="img" aria-label="ESP32 microcontroller board, sensors, and electronic circuits"></div>
+            <div class="course-body">
+              <span class="eyebrow">COURSE 03 – EMBEDDED SYSTEMS &amp; IOT</span>
+              <h3>Connect Technology with the Real World.</h3>
+              <p>Learn how hardware and software work together to create smart, connected systems. Explore microcontrollers, sensors, and IoT-based applications through practical learning.</p>
+              <div class="chips">
+                <span class="chip">Embedded C</span><span class="chip">ESP32</span><span class="chip">IoT</span><span class="chip">Sensors</span>
+              </div>
+            </div>
+            <div class="course-footer"><a href="#audit" class="btn-ghost-blue">Explore Course <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a></div>
+          </article>
+
+          <article class="course-card">
+            <div class="course-media" role="img" aria-label="Engineering students building and testing a prototype in a lab"></div>
+            <div class="course-body">
+              <span class="eyebrow">COURSE 04 – PRACTICAL PROJECT DEVELOPMENT</span>
+              <h3>Don't Just Learn It. Build It.</h3>
+              <p>Turn your knowledge into practical engineering and technology projects. Develop implementation skills and create projects that demonstrate your capabilities.</p>
+              <div class="chips">
+                <span class="chip">Project Building</span><span class="chip">Prototyping</span><span class="chip">Innovation</span>
+              </div>
+            </div>
+            <div class="course-footer"><a href="#audit" class="btn-ghost-blue">Explore Course <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a></div>
+          </article>
+        </div>
+
+        <div class="courses-cta">
+          <a href="#internship" class="btn btn-primary">
+            Find Your Learning Path
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section-light-2" id="faq" aria-labelledby="faq-title">
+      <div class="faq-wrap">
+        <div class="faq-head">
+          <span class="eyebrow">NEED MORE CLARITY?</span>
+          <h2 id="faq-title">Got Questions? We've Got Answers.</h2>
+          <p>Everything you need to know before beginning your journey with us.</p>
+        </div>
+
+        <div class="accordion">
+          <div class="faq-item open">
+            <button class="faq-q" aria-expanded="true">
+              1. Who can apply for internships at Corner Stone Engineering Solutions?
+              <span class="material-symbols-outlined">expand_more</span>
+            </button>
+            <div class="faq-a">College students interested in developing technical knowledge, gaining practical experience, and working on projects can explore our internship opportunities, subject to programme eligibility.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">2. Do I need prior experience to join? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">No. Our programmes start from the fundamentals, so beginners are welcome. You just need the willingness to learn.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">3. Will I get to work on real projects? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">Yes. Learning is project-based, and you will turn what you learn into working projects you can add to your portfolio.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">4. What courses are available? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">We offer Industrial Automation, Robotics &amp; Engineering, Embedded Systems &amp; IoT, and Practical Project Development.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">5. What is the ₹1 Audit Session? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">It is an introductory session for ₹1 where we help you understand your current skill level, identify learning gaps, and suggest the right next step.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">6. Will I receive a certificate? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">Yes, participants receive a certificate of completion for the internship or course they finish.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">7. Can beginners join the courses? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">Absolutely. Courses are designed to help beginners build a foundation before moving to advanced topics.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">8. How can I apply? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">Fill in the Internship Application form on this page with your name, email and mobile number, then click Apply for an Internship.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">9. Can I join while continuing my college studies? <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="faq-a">Yes. Our programmes are designed for students who want to build skills alongside their academic studies.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FINAL CTA ===================== -->
+    <section class="section-dark-cta final-cta" aria-labelledby="final-title">
+      <div class="final-inner">
+        <h2 id="final-title">Your Future Won't Build Itself. Start Building It Today.</h2>
+        <p>Every skilled professional was once a beginner. Take the opportunity to learn, experiment, and create something meaningful with Corner Stone Engineering Solutions.</p>
+        <div class="final-ctas">
+          <a href="#internship" class="btn btn-primary">
+            Apply for an Internship
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          <a href="#courses" class="btn btn-secondary">Explore Courses</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="f-brand">
+          <div class="brand-line">
+            <span class="brand-logo"><span class="material-symbols-outlined">deployed_code</span></span>
+            <strong>CORNER STONE ENGINEERING SOLUTIONS</strong>
+          </div>
+          <div class="tagline">Building Skills. Creating Opportunities. Engineering Futures.</div>
+          <p>Your potential deserves more than classroom learning. Explore new technologies, develop practical skills, and build projects that move you closer to your career goals.</p>
+        </div>
+
+        <div class="f-col quick">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#internship">Internships</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#audit">₹1 Audit Session</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="f-col areas">
+          <h4>Learning Areas</h4>
+          <ul>
+            <li><span>Industrial Automation</span></li>
+            <li><span>Robotics &amp; Engineering</span></li>
+            <li><span>Embedded Systems &amp; IoT</span></li>
+            <li><span>Project Development</span></li>
+          </ul>
+        </div>
+
+        <div class="f-col contact">
+          <h4>Contact Information</h4>
+          <div class="contact-item"><span class="material-symbols-outlined">mail</span>[Company Email]</div>
+          <div class="contact-item"><span class="material-symbols-outlined">call</span>[Contact Number]</div>
+          <div class="contact-item"><span class="material-symbols-outlined">chat</span>[WhatsApp Link]</div>
+          <div class="socials">
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Corner Stone Engineering Solutions. All Rights Reserved.</span>
+        <span class="motto">Engineering Tomorrow, Starting Today.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== FLOATING BUTTONS ===================== -->
+  <div class="floating">
+    <button class="to-top" id="toTop" aria-label="Back to top">
+      <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
+    <a href="#" class="wa-btn" aria-label="Chat on WhatsApp">
+      <span class="material-symbols-outlined">chat</span>
+      <span class="label">Chat Now</span>
+    </a>
+  </div>
+
+  <!-- ===================== SCRIPT ===================== -->
+  <script>
+    // ---- Apps Script endpoint (deployed Web app URL) ----
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8dvFkM4DfGf2DKMxgJ_XaMdQHi0g0yOahtJoA40wAwOAMrXSqjMY-od6euy24k4uo/exec";
+
+    // ---- Mobile menu ----
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", open);
+    });
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+
+    // ---- FAQ accordion ----
+    document.querySelectorAll(".faq-item").forEach(item => {
+      const btn = item.querySelector(".faq-q");
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen);
+      });
+    });
+
+    // ---- Back to top ----
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", () => {
+      toTop.classList.toggle("show", window.scrollY > 600);
+    });
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // ---- Form ----
+    const form = document.getElementById("applyForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("formStatus");
+
+    function setFieldError(fieldId, isValid) {
+      const field = document.getElementById(fieldId);
+      const input = field.querySelector("input");
+      field.classList.toggle("has-error", !isValid);
+      input.classList.toggle("invalid", !isValid);
+    }
+
+    function validate(name, email, phone) {
+      const nameOk = name.length >= 2;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const phoneOk = /^[0-9]{10}$/.test(phone);
+      setFieldError("field-name", nameOk);
+      setFieldError("field-email", emailOk);
+      setFieldError("field-phone", phoneOk);
+      return nameOk && emailOk && phoneOk;
+    }
+
+    function showStatus(type, message) {
+      statusBox.className = "form-status show " + type;
+      statusBox.textContent = message;
+    }
+
+    function showSuccess() {
+      showStatus("success", "Thank you! Your application has been received. We'll be in touch soon.");
+      ["name", "email", "phone", "domain", "projects"].forEach(id => { document.getElementById(id).value = ""; });
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Apply for an Internship <span class="material-symbols-outlined">send</span>';
+    }
+
+    function showError() {
+      showStatus("error", "Something went wrong while submitting. Please check your connection and try again.");
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Apply for an Internship <span class="material-symbols-outlined">send</span>';
+    }
+
+    function handleSubmit() {
+      statusBox.className = "form-status";
+      statusBox.textContent = "";
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const domain = document.getElementById("domain").value.trim();
+      const projects = document.getElementById("projects").value.trim();
+
+      if (!validate(name, email, phone)) {
+        showStatus("error", "Please correct the highlighted fields.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone, domain, projects });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    }
+
+    submitBtn.addEventListener("click", handleSubmit);
+    ["name", "email", "phone"].forEach(id => {
+      document.getElementById(id).addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); handleSubmit(); }
+      });
+    });
+  </script>
+</body>
+</html>
